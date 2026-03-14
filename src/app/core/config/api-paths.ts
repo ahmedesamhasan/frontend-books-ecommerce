@@ -1,0 +1,17 @@
+export const API_PATHS = {
+  ai: 'ai',
+  books: 'Books',
+  cart: 'cart',
+  cartLegacy: 'Cart',
+  orders: 'Orders',
+  paymentVerifySession: 'payment/verify-session',
+  pendingBooks: 'pending-books',
+  reviews: 'Reviews',
+  review: 'Review',
+  users: 'Users',
+  wishlist: 'wishlist',
+  adminBooks: 'Admin/Books',
+  adminUsers: 'Admin/Users',
+  heroBooks: 'hero-books',
+  topCategories: 'categories/top',
+} as const;

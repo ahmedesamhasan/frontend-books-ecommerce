@@ -1,0 +1,73 @@
+<div class="container mt-5 pt-5">
+  <h2 class="mb-3">Admin: Manage Books</h2>
+  
+  <div class="mb-3 d-flex gap-2">
+    <input
+      type="text"
+      [(ngModel)]="searchTitle"
+      class="form-control w-25"
+      placeholder="Search by title"
+      (input)="filterBooks()"
+    />
+
+    <input
+      type="text"
+      [(ngModel)]="searchAuthor"
+      class="form-control w-25"
+      placeholder="Search by author"
+      (input)="filterBooks()"
+    />
+  </div>
+
+  <div *ngIf="isLoading" class="text-center mt-3">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+
+  <form (submit)="$event.preventDefault(); saveHeroBooks()" class="mb-3">
+    <button type="submit" class="btn btn-primary" [disabled]="isSavingHeroBooks">
+      Save Hero Section Books
+      <span *ngIf="isSavingHeroBooks" class="spinner-border spinner-border-sm ms-2"></span>
+    </button>
+  </form>
+  <table *ngIf="!isLoading" class="table table-bordered table-striped">
+    <thead class="table-light">
+      <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Hero Section</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let book of books; index as i">
+        <td>{{ i + 1 }}</td>
+        <td>{{ book.Title }}</td>
+        <td>{{ book.Author }}</td>
+        <td>
+          <span
+            class="badge"
+            [ngClass]="{
+              'bg-success': book.Status === 'approved',
+              'bg-warning': book.Status === 'pending',
+              'bg-danger': book.Status === 'rejected'
+            }"
+          >
+            {{ book.Status }}
+          </span>
+        </td>
+        <td>
+          <input
+            type="checkbox"
+            [checked]="heroBookIds.has(book._id)"
+            (change)="toggleHeroBook(book._id)"
+          />
+        </td>
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="deleteBook(book._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
