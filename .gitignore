@@ -17,6 +17,11 @@ build/
 coverage/
 .tmp/
 .cache/
+node_modules
+dist
+.env
+.angular
+coverage
 
 ####################
 # Logs
