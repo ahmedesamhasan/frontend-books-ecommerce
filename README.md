@@ -41,3 +41,4 @@ ng test
 
 ## 📝 Notes
 This project is structured to reflect real production Angular applications and is suitable for portfolio or learning purposes.
+# frontend-books-ecommerce
